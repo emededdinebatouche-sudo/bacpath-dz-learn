@@ -21,19 +21,20 @@ export type Database = {
           actor_name: string
           actor_role: string
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           entity_id: string | null
           entity_title: string
           entity_type: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id: string
           actor_name?: string
           actor_role?: string
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           entity_id?: string | null
           entity_title?: string
           entity_type: string
@@ -45,7 +46,7 @@ export type Database = {
           actor_name?: string
           actor_role?: string
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           entity_id?: string | null
           entity_title?: string
           entity_type?: string
@@ -67,6 +68,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           content?: string
           created_at?: string
@@ -108,6 +110,7 @@ export type Database = {
           updated_at: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -147,6 +150,7 @@ export type Database = {
           user_id: string
           user_name: string
         }
+        ComputedFields: never
         Insert: {
           answer?: string | null
           answered_by?: string | null
@@ -193,6 +197,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by: string
@@ -226,6 +231,7 @@ export type Database = {
           text: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -252,6 +258,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           correct?: boolean
           created_at?: string
@@ -291,6 +298,7 @@ export type Database = {
           updated_at: string
           year: number
         }
+        ComputedFields: never
         Insert: {
           branch: string
           created_at?: string
@@ -333,6 +341,7 @@ export type Database = {
           teacher_subject: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           full_name?: string
@@ -370,6 +379,7 @@ export type Database = {
           user_id: string
           user_name: string
         }
+        ComputedFields: never
         Insert: {
           answer?: string | null
           answered_by?: string | null
@@ -403,6 +413,7 @@ export type Database = {
           resource_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -437,6 +448,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           done?: boolean
@@ -468,6 +480,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -495,7 +508,7 @@ export type Database = {
         Returns: boolean
       }
       my_points_standing: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           better_than: number
           my_points: number

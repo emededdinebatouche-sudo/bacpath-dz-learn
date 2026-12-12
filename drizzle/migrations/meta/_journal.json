@@ -43,6 +43,13 @@
       "when": 1795984237125,
       "tag": "0005_bind_storage_reads_to_published_rows",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797103616260,
+      "tag": "0006_bind_storage_reads_to_signed_in_caller",
+      "breakpoints": true
     }
   ]
 }
