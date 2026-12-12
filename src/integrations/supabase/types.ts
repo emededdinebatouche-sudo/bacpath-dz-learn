@@ -283,6 +283,45 @@ export type Database = {
           },
         ]
       }
+      past_exam_progress: {
+        Row: {
+          branch: string
+          created_at: string
+          id: string
+          points: number
+          subject: string
+          user_id: string
+          year: number
+        }
+        ComputedFields: never
+        Insert: {
+          branch: string
+          created_at?: string
+          id?: string
+          points?: number
+          subject: string
+          user_id: string
+          year: number
+        }
+        Update: {
+          branch?: string
+          created_at?: string
+          id?: string
+          points?: number
+          subject?: string
+          user_id?: string
+          year?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "past_exam_progress_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       past_exams: {
         Row: {
           branch: string

@@ -5,12 +5,11 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { GraduationCap, LogOut, Users, BookOpen, Compass, Library, Shield, Loader2, Save, FileText, ScrollText, Sparkles } from "lucide-react";
+import { GraduationCap, LogOut, Users, BookOpen, Compass, Library, Shield, Loader2, Save, ScrollText, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import ExerciseManager from "@/components/exercises/ExerciseManager";
 import Resources from "@/components/resources/Resources";
-import PastExamsManager from "@/components/exams/PastExamsManager";
 import AuditLog from "@/components/admin/AuditLog";
 import QuotesManager from "@/components/admin/QuotesManager";
 
@@ -28,7 +27,7 @@ type RoleRow = { user_id: string; role: "student" | "teacher" | "admin" };
 
 type TaskRow = { id: string; user_id: string; title: string; done: boolean; points: number };
 
-type Tab = "overview" | "students" | "teachers" | "exercises" | "exams" | "guide" | "resources" | "audit" | "quotes";
+type Tab = "overview" | "students" | "teachers" | "exercises" | "guide" | "resources" | "audit" | "quotes";
 
 export default function AdminDashboard() {
   const { user, logout } = useApp();
@@ -62,7 +61,6 @@ export default function AdminDashboard() {
     { id: "students", label: "الطلاب", icon: Users },
     { id: "teachers", label: "الأساتذة", icon: GraduationCap },
     { id: "exercises", label: "التمارين", icon: BookOpen },
-    { id: "exams", label: "بكالوريات سابقة", icon: FileText },
     { id: "guide", label: "دليلي", icon: Compass },
     { id: "resources", label: "مصادري", icon: Library },
     { id: "quotes", label: "العبارات التحفيزية", icon: Sparkles },
@@ -184,8 +182,6 @@ export default function AdminDashboard() {
             </div>
           ) : tab === "exercises" ? (
             <ExerciseManager />
-          ) : tab === "exams" ? (
-            <PastExamsManager />
           ) : tab === "resources" ? (
             <Resources />
           ) : tab === "quotes" ? (
